@@ -26,7 +26,7 @@ $('#letter').style.whiteSpace='pre-line';
 $('#buttons').replaceChildren();$('#note').textContent='';
 function btn(t,f,primary=false){let b=document.createElement('button');b.className=primary?'primary':'outline';b.innerHTML=t;b.onclick=f;$('#buttons').append(b)}
 if(!n)btn('Open my welcome kit <span>→</span>',openKit,true);
-if(n===1){btn('Reveal my card <span>→</span>',()=>show(2),true);btn('Print / Save PDF',()=>window.print());btn('↻ Replay signing',()=>{playCue(1.75);for(const el of document.querySelectorAll('.hand,.signature,.seal'))for(const a of el.getAnimations()){a.currentTime=0;a.play()}})}
+if(n===1){btn('Reveal my card <span>→</span>',()=>show(2),true);btn('Print / Save PDF',()=>window.print());btn('↻ Replay signing',()=>{playCue(1.75);if(!matchMedia('(prefers-reduced-motion:reduce)').matches) $('#sign').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:1350,delay:1100,fill:'backwards'});for(const el of document.querySelectorAll('.hand,.seal'))for(const a of el.getAnimations()){a.currentTime=0;a.play()}})}
 if(n===2){draw();burst=setTimeout(celebrate,1200);btn('Save card ↓',()=>{let a=document.createElement('a');a.href=$('canvas').toDataURL();a.download='Campus-Mantri.png';a.click()},true);btn('Copy ID',()=>copyText(uid,'ID copied'));btn('Copy LinkedIn post',()=>copyText('I’m joining GeeksforGeeks as Campus Mantri at '+college+'! Over the next six months, I’ll be organizing learning sessions for our campus. What should we explore first? #CampusMantri #GeeksforGeeks','Post copied'));btn('View letter',()=>show(1))}
 window.scrollTo(0,0)}
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);$('#note').textContent=msg}catch{$('#note').textContent=t}}
