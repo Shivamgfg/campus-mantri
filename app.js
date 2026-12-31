@@ -110,7 +110,7 @@ async function loadInvite(token,sample){
  const b=bytes(token),msg=b.slice(0,-64),key=msg.slice(0,32);
  const pub=await crypto.subtle.importKey('jwk',verificationJwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b.slice(-64),msg))throw Error('Invalid link');
- return [key,parse(await decrypt(key,msg.slice(32))),true];
+ const fields=parse(await decrypt(key,msg.slice(32)));fields[1]=fields[1].replaceAll("Ã©","é");return [key,fields,true];
  }
  const k=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sample));
  for(const item of samples){
