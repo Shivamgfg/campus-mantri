@@ -46,7 +46,7 @@ enamel.addColorStop(0,'#fffdf4');enamel.addColorStop(1,'#edf5e9');
 c.fillStyle=enamel;c.strokeStyle='#dfc58c';c.lineWidth=3;
 c.shadowColor='#001e1a66';c.shadowBlur=15;c.shadowOffsetY=6;
 c.beginPath();c.roundRect(88,74,594,134,42);c.fill();c.shadowColor='transparent';c.stroke();c.restore();
-if(brand.naturalWidth)c.drawImage(brand,126,107,518,518*brand.naturalHeight/brand.naturalWidth);else brand.addEventListener('load',draw,{once:true});label(issued?'2027   /   MANTRI':'2027   /   PREVIEW',1030,147,35,370,gold);label('C A M P U S   M A N T R I',95,324,42,950,gold);label(full,90,478,121,1300,'#fff8e5','Georgia');label(college,98,567,49,1290);label('GFG Username',98,749,37,500,gold);label(username,95,828,61,770)}
+if(brand.naturalWidth)c.drawImage(brand,126,107,518,518*brand.naturalHeight/brand.naturalWidth);else brand.addEventListener('load',draw,{once:true});label(issued?'2027   /   MANTRI':'2027   /   PREVIEW',1030,147,35,370,gold);label('C A M P U S   M A N T R I',95,324,42,950,gold);label(full,90,478,121,1300,'#fff8e5','Georgia');let lines=[],line='';c.font='39px Arial';for(let word of college.split(' ')){let next=line?line+' '+word:word;if(line&&c.measureText(next).width>1280){lines.push(line);line=word}else line=next}lines.push(line);lines.forEach((s,i)=>label(s,98,567+i*43,lines.length===1?49:39,1290));label('GFG Username',98,749,37,500,gold);label(username,95,828,61,770)}
 function celebrate(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let j=0;j<95;j++){let s=document.createElement('div');s.style.cssText='position:fixed;pointer-events:none;top:45%;left:50%;width:8px;height:15px;background:'+['#dba945','#13ae79','#074936','#f88961'][j%4];document.body.append(s);let x=Math.random()*120-60;s.animate([{transform:'scale(.1)'},{transform:'translate('+x+'vw,-34vh) rotate(270deg)',offset:.4},{transform:'translate('+x+'vw,65vh) rotate(740deg)',opacity:0}],1400+Math.random()*1100).onfinish=()=>s.remove()}}
 
 let drawTicket=0;
@@ -103,8 +103,8 @@ async function loadInvite(token,sample){
  const parse=x=>JSON.parse(new TextDecoder().decode(x));
  if(token){
  const b=bytes(token),msg=b.slice(0,-64),key=msg.slice(0,32);
- const pub=await crypto.subtle.importKey('jwk',verificationJwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
- if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b.slice(-64),msg))throw Error('Invalid link');
+ let valid=false;for(const jwk of [{"kty":"EC","x":"MXI3pdrjz2PIORKcL75E3xBi0xKh09bCVrYbvRLBhRk","y":"VRYTT3xWCXQ7dmmqv_yxT_G8yySnUZlQgwavJBRgaN4","crv":"P-256"},verificationJwk]){const pub=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b.slice(-64),msg)){valid=true;break}}if(!valid)throw Error('Invalid link');
  const fields=parse(await decrypt(key,msg.slice(32)));fields[1]=fields[1].replaceAll("Ã©","é");return [key,fields,true];
  }
  const k=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sample));
