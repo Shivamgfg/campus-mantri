@@ -31,7 +31,7 @@ if(n===1){
  btn('Reveal my card <span>→</span>',()=>show(2),true);btn('Print / Save PDF',()=>{document.title='Campus Mantri '+username;window.print()});btn('↻ Replay signing',replay);
  requestAnimationFrame(()=>{if(scene===1)signLetter()});
  }else{drawTicket++;$('.signature').classList.remove('tracing')}
-if(n===2){draw();burst=setTimeout(celebrate,1200);btn('Save card ↓',()=>{let a=document.createElement('a');a.href=$('.tray canvas').toDataURL();a.download=username+'.png';a.click()},true);btn('Copy username',()=>copyText(username,'Username copied'));if(issued)btn('Copy LinkedIn post',()=>copyText('I’m joining GeeksforGeeks as Campus Mantri at '+college+'! Over the next six months, I’ll be organizing learning sessions for our campus. What should we explore first? #CampusMantri #GeeksforGeeks','Post copied'));btn('View letter',()=>show(1))}
+if(n===2){draw();burst=setTimeout(celebrate,1200);btn('Save card ↓',()=>{let a=document.createElement('a');a.href=$('.tray canvas').toDataURL();a.download=(username||'Campus-Mantri')+'.png';a.click()},true);if(username)btn('Copy username',()=>copyText(username,'Username copied'));if(issued)btn('Copy LinkedIn post',()=>copyText('I’m joining GeeksforGeeks as Campus Mantri at '+college+'! Over the next six months, I’ll be organizing learning sessions for our campus. What should we explore first? #CampusMantri #GeeksforGeeks','Post copied'));btn('View letter',()=>show(1))}
 window.scrollTo(0,0)}
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);$('#note').textContent=msg}catch{$('#note').textContent=t}}
 function draw(){
@@ -46,7 +46,7 @@ enamel.addColorStop(0,'#fffdf4');enamel.addColorStop(1,'#edf5e9');
 c.fillStyle=enamel;c.strokeStyle='#dfc58c';c.lineWidth=3;
 c.shadowColor='#001e1a66';c.shadowBlur=15;c.shadowOffsetY=6;
 c.beginPath();c.roundRect(88,74,594,134,42);c.fill();c.shadowColor='transparent';c.stroke();c.restore();
-if(brand.naturalWidth)c.drawImage(brand,126,107,518,518*brand.naturalHeight/brand.naturalWidth);else brand.addEventListener('load',draw,{once:true});label(issued?'2027   /   MANTRI':'2027   /   PREVIEW',1030,147,35,370,gold);label('C A M P U S   M A N T R I',95,324,42,950,gold);label(full,90,478,121,1300,'#fff8e5','Georgia');let lines=[],line='';c.font='39px Arial';for(let word of college.split(' ')){let next=line?line+' '+word:word;if(line&&c.measureText(next).width>1280){lines.push(line);line=word}else line=next}lines.push(line);lines.forEach((s,i)=>label(s,98,567+i*43,lines.length===1?49:39,1290));label('GFG Username',98,749,37,500,gold);label(username,95,828,61,770)}
+if(brand.naturalWidth)c.drawImage(brand,126,107,518,518*brand.naturalHeight/brand.naturalWidth);else brand.addEventListener('load',draw,{once:true});label(issued?'2027   /   MANTRI':'2027   /   PREVIEW',1030,147,35,370,gold);label('C A M P U S   M A N T R I',95,324,42,950,gold);label(full,90,478,121,1300,'#fff8e5','Georgia');let lines=[],line='';c.font='39px Arial';for(let word of college.split(' ')){let next=line?line+' '+word:word;if(line&&c.measureText(next).width>1280){lines.push(line);line=word}else line=next}lines.push(line);lines.forEach((s,i)=>label(s,98,567+i*43,lines.length===1?49:39,1290));if(username)label('GFG Username',98,749,37,500,gold);label(username,95,828,61,770)}
 function celebrate(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let j=0;j<95;j++){let s=document.createElement('div');s.style.cssText='position:fixed;pointer-events:none;top:45%;left:50%;width:8px;height:15px;background:'+['#dba945','#13ae79','#074936','#f88961'][j%4];document.body.append(s);let x=Math.random()*120-60;s.animate([{transform:'scale(.1)'},{transform:'translate('+x+'vw,-34vh) rotate(270deg)',offset:.4},{transform:'translate('+x+'vw,65vh) rotate(740deg)',opacity:0}],1400+Math.random()*1100).onfinish=()=>s.remove()}}
 
 let drawTicket=0;
@@ -103,7 +103,7 @@ async function loadInvite(token,sample){
  const parse=x=>JSON.parse(new TextDecoder().decode(x));
  if(token){
  const b=bytes(token),msg=b.slice(0,-64),key=msg.slice(0,32);
- let valid=false;for(const jwk of [{"kty":"EC","x":"oplZbF57CR8ctfZ7fBCW3rvZq5IsC0RxRfd2QOYNVas","y":"qDrA0QaOci_NdzvALgFi76qiYU_PBoh_O3uVyIep1L0","crv":"P-256"},{"kty":"EC","x":"MXI3pdrjz2PIORKcL75E3xBi0xKh09bCVrYbvRLBhRk","y":"VRYTT3xWCXQ7dmmqv_yxT_G8yySnUZlQgwavJBRgaN4","crv":"P-256"},verificationJwk]){const pub=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ let valid=false;for(const jwk of [{"kty":"EC","x":"WULsKwxVYhPlP0HD8flx2PQWjjtg-KNFbtX8sVwlmxY","y":"wiURg6rQJ5H7ZKE8BdS8TLTgEmDfES8O2iDDXsLpyoo","crv":"P-256"},{"kty":"EC","x":"oplZbF57CR8ctfZ7fBCW3rvZq5IsC0RxRfd2QOYNVas","y":"qDrA0QaOci_NdzvALgFi76qiYU_PBoh_O3uVyIep1L0","crv":"P-256"},{"kty":"EC","x":"MXI3pdrjz2PIORKcL75E3xBi0xKh09bCVrYbvRLBhRk","y":"VRYTT3xWCXQ7dmmqv_yxT_G8yySnUZlQgwavJBRgaN4","crv":"P-256"},verificationJwk]){const pub=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
  if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b.slice(-64),msg)){valid=true;break}}if(!valid)throw Error('Invalid link');
  const fields=parse(await decrypt(key,msg.slice(32)));fields[1]=fields[1].replaceAll("Ã©","é");return [key,fields,true];
  }
@@ -123,7 +123,7 @@ async function start(){
  sign.src=URL.createObjectURL(new Blob([stamp],{type:'image/webp'}));await sign.decode();
  member=data;issued=final;
  $('.paper small').textContent=(final?'Appointment letter':'Sample letter')+'  ·  1 January 2027';
- $('.ref').textContent='GFG Username  ·  '+data[2];
+ $('.ref').textContent=data[2]?'GFG Username  ·  '+data[2]:'';
  if(final){
  $('.footnote').firstChild.textContent='Issued on 1 January 2027';
  $('footer').firstChild.textContent='GeeksforGeeks  /  Campus Mantri 2027';
