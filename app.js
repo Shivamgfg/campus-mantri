@@ -103,7 +103,7 @@ async function loadInvite(token,sample){
  const parse=x=>JSON.parse(new TextDecoder().decode(x));
  if(token){
  const b=bytes(token),msg=b.slice(0,-64),key=msg.slice(0,32);
- let valid=false;for(const jwk of [{"kty":"EC","x":"MXI3pdrjz2PIORKcL75E3xBi0xKh09bCVrYbvRLBhRk","y":"VRYTT3xWCXQ7dmmqv_yxT_G8yySnUZlQgwavJBRgaN4","crv":"P-256"},verificationJwk]){const pub=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ let valid=false;for(const jwk of [{"kty":"EC","x":"oplZbF57CR8ctfZ7fBCW3rvZq5IsC0RxRfd2QOYNVas","y":"qDrA0QaOci_NdzvALgFi76qiYU_PBoh_O3uVyIep1L0","crv":"P-256"},{"kty":"EC","x":"MXI3pdrjz2PIORKcL75E3xBi0xKh09bCVrYbvRLBhRk","y":"VRYTT3xWCXQ7dmmqv_yxT_G8yySnUZlQgwavJBRgaN4","crv":"P-256"},verificationJwk]){const pub=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
  if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,b.slice(-64),msg)){valid=true;break}}if(!valid)throw Error('Invalid link');
  const fields=parse(await decrypt(key,msg.slice(32)));fields[1]=fields[1].replaceAll("Ã©","é");return [key,fields,true];
  }
